@@ -272,16 +272,6 @@ function buildNav() {
     else ind.style.clipPath = `inset(0 ${host.clientWidth - r}px 0 ${l}px round 999px)`;
   });
   addEventListener('resize', () => updateNav(current?.name, true));
-  // N2: the pill minimizes after 24px of downward scroll on long pages, and returns after 12px up.
-  let lastY = scrollY; let acc = 0;
-  addEventListener('scroll', () => {
-    const y = scrollY; const dy = y - lastY; lastY = y;
-    const long = document.documentElement.scrollHeight > innerHeight * 2;
-    if (!long || reduced()) { nav.classList.remove('is-min'); return; }
-    acc = Math.sign(dy) === Math.sign(acc) ? acc + dy : dy;
-    if (acc > 24) nav.classList.add('is-min');
-    if (acc < -12) nav.classList.remove('is-min');
-  }, { passive: true });
 }
 function updateNav(name, jump = false) {
   const nav = document.getElementById('nav');

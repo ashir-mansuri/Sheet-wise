@@ -293,7 +293,7 @@ const S = {
   'settings.name': 'Your name', 'settings.preview': 'Preview mode', 'settings.previewHelp': 'Open every level and chapter. For teachers and testing.',
   'settings.reset': 'Reset all progress', 'settings.resetConfirm': 'Erase all lessons, stars and story progress on this device? This can\'t be undone.',
   'settings.resetDone': 'Progress reset.', 'settings.about': 'About',
-  'settings.aboutBody': '{app} is free to use. Your progress stays in this browser. There are no accounts and no tracking. {app} is not affiliated with Microsoft.',
+  'settings.aboutBody': '{app} is free and open source under the MIT licence. Your progress stays in this browser. There are no accounts and no tracking. {app} is not affiliated with Microsoft.',
   'settings.tests': 'Engine test suite',
 
   'settings.progress': 'Your progress', 'settings.progressHelp': 'Progress lives only in this browser. Export it to a file to move it to another device or keep a backup; import replaces the progress here.',

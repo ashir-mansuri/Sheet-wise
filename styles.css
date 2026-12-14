@@ -139,30 +139,31 @@ kbd { display: inline-block; min-width: 2em; padding: 0.15em 0.55em; border: 1px
 .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
 
 /* ------------------------------------------------------------ Navigation: floating pill (phone) and rail (wide) */
-.nav { position: fixed; z-index: 40; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); translate: -50% 0; view-transition-name: nav;
+/* Phones: the tab bar fits any width (down to 320px), keeps 10px clear of the screen edges, where Android's back gesture lives,
+   and sits above the iPhone home indicator. */
+.nav { position: fixed; z-index: 40; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)); margin-inline: auto; max-width: 460px;
+  bottom: calc(env(safe-area-inset-bottom) + 10px); view-transition-name: nav;
   background: var(--surface);
   border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow-2); padding: 6px;
   transition: translate var(--dur-medium) var(--spring-snappy, var(--ease-standard)), scale var(--dur-medium) var(--spring-snappy, var(--ease-standard)), opacity var(--dur-small) linear; }
 .nav-brand { display: none; }
 .nav-items { position: relative; display: flex; gap: 2px; }
+.nav-items > .nav-item { flex: 1 1 0; }
 .nav-ind { position: absolute; inset: 0; background: var(--accent-soft); border-radius: 999px; pointer-events: none; }
-.nav-item { position: relative; display: grid; justify-items: center; gap: 1px; min-width: 70px; padding: 7px 10px 6px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-size: 0.7rem; font-weight: 600; }
+.nav-item { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 52px; padding: 6px 2px; border-radius: 999px; color: var(--ink-2); text-decoration: none; font-size: 0.75rem; font-weight: 600; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.nav-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .nav-item[aria-current='page'] { color: var(--accent); }
 .nav-icon .ic { width: 22px; height: 22px; }
-.nav.is-min { scale: 0.88; translate: -50% 6px; }
-.nav.is-min .nav-label { opacity: 0.0; }
-.nav-label { transition: opacity var(--dur-small) linear; }
-body[data-depth='1'] .nav { translate: -50% 140%; opacity: 0; pointer-events: none; }
+body[data-depth='1'] .nav { translate: 0 140%; opacity: 0; pointer-events: none; }
 main { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 body[data-depth='1'] main { padding-bottom: 0; }
 
 @media (min-width: 960px) {
-  .nav { left: 0; top: 0; bottom: 0; translate: none; width: var(--rail); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 22px; background: var(--surface); }
-  .nav.is-min { scale: 1; translate: none; }
-  .nav.is-min .nav-label { opacity: 1; }
+  .nav { left: 0; right: auto; top: 0; bottom: 0; margin: 0; max-width: none; translate: none; width: var(--rail); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 22px; background: var(--surface); }
   .nav-brand { display: block; }
   .nav-brand .brand-mark { width: 38px; height: 38px; }
   .nav-items { flex-direction: column; gap: 4px; width: 100%; }
+  .nav-items > .nav-item { flex: none; }
   .nav-ind { border-radius: 14px; }
   .nav-item { min-width: 0; width: 100%; padding: 10px 4px; border-radius: 14px; font-size: 0.72rem; }
   body[data-depth='1'] .nav { translate: none; opacity: 1; pointer-events: auto; }
