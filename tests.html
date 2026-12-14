@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Engine tests · Sheetwise</title>
+  <style>
+    :root { color-scheme: light dark; --ok: #19723f; --bad: #ad321b; font: 15px/1.5 system-ui, sans-serif; }
+    body { max-width: 1000px; margin: 0 auto; padding: 24px; }
+    h1 { font-size: 1.6rem; margin: 0 0 4px; }
+    .sum { font-size: 1.2rem; font-weight: 700; margin: 14px 0; }
+    .sum.ok { color: var(--ok); } .sum.bad { color: var(--bad); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(128,128,128,.25); vertical-align: top; }
+    td code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    tr.fail { background: rgba(173,50,27,.08); }
+    .p { font-weight: 700; } .p.ok { color: var(--ok); } .p.bad { color: var(--bad); }
+    h2 { margin-top: 28px; font-size: 1.1rem; }
+    label { display: inline-flex; gap: 6px; align-items: center; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Engine test suite</h1>
+  <p>Formula cases with the results Microsoft Excel gives, plus a content check that runs every lesson's reference solution through the grader in every region. Everything must pass before a phase ships. <a href="./">Back to the app</a></p>
+  <label><input type="checkbox" id="only"> Show failures only</label>
+  <div id="out">Running…</div>
+  <script type="module">
+    import { runEngineTests, runContentChecks } from './tests.js';
+    const out = document.getElementById('out');
+    const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+    function render() {
+      const only = document.getElementById('only').checked;
+      const sections = [['Formula engine', runEngineTests()], ['Lesson content', runContentChecks()]];
+      out.innerHTML = sections.map(([title, rows]) => {
+        const bad = rows.filter((r) => !r.pass).length;
+        const groups = [...new Set(rows.map((r) => r.group))];
+        return `<h2>${title}</h2><p class="sum ${bad ? 'bad' : 'ok'}">${rows.length - bad} of ${rows.length} passed${bad ? ` · ${bad} failing` : ''}</p>` +
+          groups.map((g) => {
+            const gr = rows.filter((r) => r.group === g && (!only || !r.pass));
+            if (!gr.length) return '';
+            return `<h3>${esc(g)}</h3><table><thead><tr><th>Case</th><th>Got</th><th>Expected</th><th></th></tr></thead><tbody>${gr.map((r) =>
+              `<tr class="${r.pass ? '' : 'fail'}"><td><code>${esc(r.name)}</code></td><td><code>${esc(r.got)}</code></td><td><code>${esc(r.expect)}</code></td><td class="p ${r.pass ? 'ok' : 'bad'}">${r.pass ? 'pass' : 'FAIL'}</td></tr>`).join('')}</tbody></table>`;
+          }).join('');
+      }).join('');
+    }
+    document.getElementById('only').addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
