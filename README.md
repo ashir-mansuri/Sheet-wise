@@ -6,7 +6,6 @@ Free for everyone, forever: no accounts, no ads, no tracking, no backend. Progre
 
 *Sheetwise is a working name. Not affiliated with or endorsed by Microsoft. "Microsoft Excel" is a trademark of Microsoft Corporation.*
 
-## Status: Phase 3 (complete course)
 
 - App shell, four themes (light, dark, sepia and high contrast), home screen with Learn and Story doors, level map, and a **Practice** tab
 - Practice grid with formula bar, point-and-click references with coloured borders, F4, fill handle, Fill down/right, copy/paste, undo, sort/filter, freeze top row, number formats by region, chart picker, Evaluate Formula, Tables with structured references, names from the Name Box, **dynamic arrays that spill (thin outline, `#SPILL!` when blocked, `A1#` references) and Define Name for ranges, values and LAMBDA functions**
