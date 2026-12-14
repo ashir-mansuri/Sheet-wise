@@ -6,6 +6,7 @@ Free for everyone, forever: no accounts, no ads, no tracking, no backend. Progre
 
 *Sheetwise is a working name. Not affiliated with or endorsed by Microsoft. "Microsoft Excel" is a trademark of Microsoft Corporation.*
 
+## Status: Phase 3 (complete course)
 
 - App shell, four themes (light, dark, sepia and high contrast), home screen with Learn and Story doors, level map, and a **Practice** tab
 - Practice grid with formula bar, point-and-click references with coloured borders, F4, fill handle, Fill down/right, copy/paste, undo, sort/filter, freeze top row, number formats by region, chart picker, Evaluate Formula, Tables with structured references, names from the Name Box, **dynamic arrays that spill (thin outline, `#SPILL!` when blocked, `A1#` references) and Define Name for ranges, values and LAMBDA functions**
@@ -53,6 +54,10 @@ To update, upload the changed files again with the same names; GitHub replaces t
 | `tests.html`, `tests.js` | Engine test suite and lesson content checks |
 | `manifest.json`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Home Screen install |
 
+## Licence
+
+Sheetwise is released under the MIT licence: see `LICENSE`. It covers the code and the lesson and story content. Anyone may use, change and share it, including commercially, as long as the copyright notice and the licence text are kept. Chart.js, loaded from the CDN, keeps its own MIT licence.
+
 ## Libraries and licences
 
 Everything is permissively licensed. No GPL code is used.
@@ -61,7 +66,7 @@ Everything is permissively licensed. No GPL code is used.
 | --- | --- | --- | --- | --- |
 | Chart.js | 4.6.3 | MIT | cdn.jsdelivr.net (only when a chart is needed) | The chart picker |
 
-Text uses the device's own system fonts (no web fonts are downloaded). No new libraries were added in Phase 3. The formula engine, grader, grid, `.xlsx` reader and writer, service worker and all motion code are original to this project. A licence for the app's own code hasn't been chosen yet. MIT is the usual choice here, because every dependency is already permissive.
+Text uses the device's own system fonts (no web fonts are downloaded). No new libraries were added in Phase 3. The formula engine, grader, grid, `.xlsx` reader and writer, service worker and all motion code are original to this project.
 
 **Why no SheetJS:** the lab checker has to see data validation, conditional formatting, PivotTables, slicers, combo charts, sparklines, Data Tables, scenarios, Solver settings, Power Query connections, Data Model relationships and measures, and macros. SheetJS Community Edition doesn't read most of these, and its current releases aren't on jsDelivr or cdnjs (they stop at 0.18.5). `xlsx.js` reads the parts of the file the labs need with the browser's own `DecompressionStream` and `DOMParser`, and writes starter files as plain uncompressed ZIPs. Uploaded files never leave the browser.
 

@@ -224,6 +224,7 @@ function mount(screen, type, name, depth, hash) {
     view.replaceChildren(screen.el);
     current = { ...screen, name, depth, hash };
     document.body.dataset.depth = String(depth);
+    document.body.dataset.screen = name;
     document.title = screen.title ? `${screen.title} · ${APP_NAME}` : APP_NAME;
     updateNav(name);
     if (shared) {

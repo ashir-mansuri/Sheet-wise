@@ -157,6 +157,9 @@ kbd { display: inline-block; min-width: 2em; padding: 0.15em 0.55em; border: 1px
 body[data-depth='1'] .nav { translate: 0 140%; opacity: 0; pointer-events: none; }
 main { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 body[data-depth='1'] main { padding-bottom: 0; }
+/* Welcome screen: no tabs until a region is chosen (they would only lead back here). */
+body[data-screen='onboard'] .nav { display: none; }
+body[data-screen='onboard'] main { padding-bottom: 0; }
 
 @media (min-width: 960px) {
   .nav { left: 0; right: auto; top: 0; bottom: 0; margin: 0; max-width: none; translate: none; width: var(--rail); border-radius: 0; border-width: 0 1px 0 0; box-shadow: none; padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 22px; background: var(--surface); }
@@ -168,6 +171,7 @@ body[data-depth='1'] main { padding-bottom: 0; }
   .nav-item { min-width: 0; width: 100%; padding: 10px 4px; border-radius: 14px; font-size: 0.72rem; }
   body[data-depth='1'] .nav { translate: none; opacity: 1; pointer-events: auto; }
   main { margin-left: var(--rail); padding-bottom: 40px; }
+  body[data-screen='onboard'] main { margin-left: 0; }
   .topbar .bar-brand { display: none; }
 }
 
