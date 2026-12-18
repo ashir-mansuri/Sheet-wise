@@ -1,0 +1,14 @@
+{
+  "name": "sheetwise",
+  "private": true,
+  "description": "Dev tools only. The site itself has no build step: GitHub Pages serves these files as they are.",
+  "type": "module",
+  "scripts": {
+    "lint": "oxlint ."
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.3.0",
+    "oxlint": "^1.98.0",
+    "tsrs": "^7.1.0-rc.3"
+  }
+}
