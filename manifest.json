@@ -2,7 +2,7 @@
   "name": "Sheetwise",
   "short_name": "Sheetwise",
   "description": "A free Microsoft Excel course with lessons, a practice spreadsheet and a story mode.",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",

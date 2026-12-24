@@ -3,9 +3,10 @@
  * The pinned Chart.js file on the CDN: cache first, because its URL never changes.
  * Bump VERSION when you upload new files, so old caches are cleared.
  */
-const VERSION = 'sheetwise-v3.2.3';
+const VERSION = 'sheetwise-v3.3.0';
 const OWN = [
-  './', './index.html', './styles.css', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './', './index.html', './site.css', './site.js', './geist.woff2', './front-light.webp', './front-dark.webp', './front-phone-light.webp', './front-phone-dark.webp', './legal.html',
+  './app.html', './styles.css', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
   './app.js', './engine.js', './grid.js', './grader.js', './strings.js', './regions.js', './datasets.js', './xlsx.js', './practice.js',
   './lessons-1.js', './lessons-2.js', './lessons-3.js', './lessons-4.js', './lessons-5.js',
   './story.js', './story-1.js', './story-2.js', './story-3.js', './story-4.js', './story-5.js',
